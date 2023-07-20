@@ -1,5 +1,3 @@
-# Hooks
-
 The available filters are:
 
 ## wpcf7_field_group_add_button_atts
