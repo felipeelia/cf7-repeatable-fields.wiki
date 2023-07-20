@@ -11,6 +11,17 @@ Parameters:
 
 Return value: array of button attributes
 
+Example
+```php
+// In your theme's functions.php
+function customize_add_button_atts( $attributes ) {
+  return array_merge( $attributes, array(
+    'text' => 'Add Entry',
+  ) );
+}
+add_filter( 'wpcf7_field_group_add_button_atts', 'customize_add_button_atts' );
+```
+
 ## wpcf7_field_group_add_button ###
 
 Filters the add button HTML.
