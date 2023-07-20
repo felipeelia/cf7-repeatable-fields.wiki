@@ -1,6 +1,6 @@
 You can add that JS through your theme OR use some plugin like [Simple Custom CSS and JS](https://wordpress.org/plugins/custom-css-js/).
 
-<details><summary>Can I change the add/remove buttons?</summary>
+<details><summary><h2>Can I change the add/remove buttons?</h2></summary>
 
 Yes. You can use `wpcf7_field_group_add_button_atts`, `wpcf7_field_group_add_button`, `wpcf7_field_group_remove_button_atts`, and `wpcf7_field_group_remove_button` filters, as shown above. Props to @berniegp.
 
