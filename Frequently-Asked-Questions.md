@@ -6,8 +6,6 @@ Yes, you can use the [available hooks](https://github.com/felipeelia/cf7-repeata
 
 </details><details><summary><h2>How can I display the group index number in the form?</h2></summary>
 
-You'll have to use the `wpcf7-field-groups/change` jQuery event.
-
 In the Form tab, add an element to hold the group index. In this example, it'll be a `<span>` with the `group-index` class:
 ```html
 [field_group emails id="emails-groups" tabindex:1]
@@ -19,7 +17,24 @@ In the Form tab, add an element to hold the group index. In this example, it'll 
 [/field_group]
 ```
 
-And then you’ll have to add this to your JavaScript code:
+And then add this CSS snippet to your code:
+
+```css
+.wpcf7-field-groups {
+	counter-reset: repeatable-fields-counter;
+}
+.wpcf7-field-group {
+	counter-increment: repeatable-fields-counter;
+}
+.group-index:after {
+	content: counter(repeatable-fields-counter);
+}
+```
+
+Props [robhuska](https://github.com/robhuska) via [this comment](https://github.com/felipeelia/cf7-repeatable-fields/issues/10#issuecomment-436648839).
+
+Alternatively, you can add this to your JavaScript code. It uses the `wpcf7-field-groups/change` jQuery event.
+
 ```js
 jQuery(function($) {
 	$('.wpcf7-field-groups').on('wpcf7-field-groups/change', function() {
