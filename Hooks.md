@@ -52,3 +52,23 @@ Parameters:
 * `$group_id`: The group ID
 
 Return value: button HTML
+
+## wpcf7_field_group_max_rows
+
+Since: 3.0.0
+
+Filters the maximum number of submitted rows accepted for a group on the server. The default is 50 and the minimum is 1. This does not limit the frontend add button; rows above the configured maximum are excluded from repeated-group validation and mail expansion.
+
+Parameters:
+* `$max_rows` (int): Maximum accepted row count. Default 50.
+* `$group_id` (string): The current group ID.
+
+Return value: integer maximum row count.
+
+Example: accept up to 100 rows for the `emails` group and keep the default for other groups.
+
+```php
+add_filter( 'wpcf7_field_group_max_rows', function ( $max_rows, $group_id ) {
+    return 'emails' === $group_id ? 100 : $max_rows;
+}, 10, 2 );
+```
